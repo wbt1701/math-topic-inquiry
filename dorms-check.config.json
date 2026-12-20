@@ -1,0 +1,15 @@
+{
+  "app": {
+    "name": "공통수학 주제탐구",
+    "url": "https://wbt1701.github.io/math-topic-inquiry/",
+    "stack": "정적 HTML"
+  },
+  "tracks": [
+    "security"
+  ],
+  "edzipCase": null,
+  "teacher": {
+    "dormsHandle": ""
+  },
+  "ownershipConfirmed": true
+}
