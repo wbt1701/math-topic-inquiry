@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
   <link href="https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/mathlive@0.98.6/dist/mathlive-static.css" rel="stylesheet" />
-  <link href="css/style.css?v=1" rel="stylesheet" />
+  <link href="css/style.css?v=2" rel="stylesheet" />
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -44,11 +44,7 @@
       <div class="entry-grid" id="tab-enter" role="tabpanel" aria-labelledby="tabbtn-enter">
         <form class="card entry-card" id="form-student" autocomplete="off" novalidate>
           <h2>학생 입장</h2>
-          <p class="muted">학교 이름, 학번 5자리, 이름을 입력하세요. 다시 들어올 때도 똑같이 입력하면 쓰던 보고서를 이어서 고칠 수 있어요.</p>
-          <label class="field">
-            <span>학교 이름</span>
-            <input id="in-school" maxlength="30" placeholder="예: 풍산고등학교" required />
-          </label>
+          <p class="muted">학번 5자리와 이름을 입력하세요. 다시 들어올 때도 똑같이 입력하면 쓰던 보고서를 이어서 고칠 수 있어요.</p>
           <label class="field">
             <span>학번</span>
             <input id="in-sid" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="예: 10101" required />
@@ -64,7 +60,7 @@
           <h2>작성 안내</h2>
           <ol class="guide-list">
             <li><b>주제 고르기</b> — 위의 <b>탐구 주제 참고하기</b>에서 고르거나 직접 정해요.</li>
-            <li><b>7개 문항</b> — 탐구 주제, 고른 이유, 수학 개념, 탐구 과정, 알게 된 것, 활용과 아쉬운 점, 느낀 점</li>
+            <li><b>7개 문항</b> — 탐구 주제, 고른 이유, 수학 개념, 탐구 과정, 알게 된 것, 생활 속 활용, 느낀 점</li>
             <li><b>수식·표</b> — 입력칸 위의 <span class="kbd">∑ 수식</span>, <span class="kbd">▦ 표</span> 버튼 사용</li>
             <li>복사·붙여넣기는 막혀 있어요. 모든 글은 직접 입력합니다.</li>
           </ol>
@@ -178,7 +174,7 @@
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>학교</th><th>학번</th><th>이름</th><th>탐구 주제</th><th>작성한 문항</th><th>사진</th><th>마지막 수정</th><th><span class="sr">작업</span></th></tr>
+              <tr><th>학번</th><th>이름</th><th>탐구 주제</th><th>작성한 문항</th><th>사진</th><th>마지막 수정</th><th><span class="sr">작업</span></th></tr>
             </thead>
             <tbody id="t-rows"></tbody>
           </table>
@@ -261,11 +257,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathlive@0.98.6/dist/mathlive.min.js"></script>
-  <script src="config.js?v=1"></script>
-  <script src="js/editor.js?v=1"></script>
-  <script src="js/topics.js?v=1"></script>
-  <script src="js/topic-list.js?v=1"></script>
-  <script src="js/sheet.js?v=1"></script>
-  <script src="js/app.js?v=1"></script>
+  <script src="config.js?v=2"></script>
+  <script src="js/editor.js?v=2"></script>
+  <script src="js/topics.js?v=2"></script>
+  <script src="js/topic-list.js?v=2"></script>
+  <script src="js/sheet.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

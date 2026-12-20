@@ -9,7 +9,7 @@
     { key: "concepts", label: "필요한 수학 개념", guide: "사용할 개념이나 공식을 쓰고, 친구에게 알려 주듯 쉽게 설명해 보세요.", ph: "예: 이차함수의 최댓값은 꼭짓점에서 구할 수 있다. ∑ 수식 버튼을 써 보세요." },
     { key: "process", label: "탐구 과정", guide: "내가 정한 값이나 조건을 쓰고, 식·표·그림으로 풀어 보세요. 그림이나 손으로 푼 것은 사진으로 올려도 돼요.", ph: "예: 처음 가격을 2000원, 팔린 개수를 60개로 정했다. …", photos: true },
     { key: "result", label: "알게 된 것", guide: "결과는 무엇인가요? 처음 예상과 같았나요, 달랐나요?", ph: "예: 계산해 보니 답은 …였다. 처음 예상과 비교하면 …" },
-    { key: "use", label: "생활 속 활용과 아쉬운 점", guide: "어디에 쓸 수 있나요? 실제와 다를 수 있는 점은 무엇인가요?", ph: "예: 바자회 가격을 정할 때 쓸 수 있다. 하지만 실제로는 …" },
+    { key: "use", label: "생활 속 활용", guide: "탐구한 내용을 생활 속 어디에 쓸 수 있을까요?", ph: "예: 바자회에서 물건 가격을 정할 때 쓸 수 있다. …" },
     { key: "feel", label: "느낀 점", guide: "어려웠던 점과 더 알아보고 싶은 것을 써 보세요.", ph: "예: 식을 세우는 것이 어려웠지만 …" },
   ];
   Sheet.TOTAL = Sheet.QUESTIONS.length + 1;
@@ -67,7 +67,7 @@
     const title = el("div", "paper-title");
     title.append(el("h1", null, Sheet.TITLE + " 보고서"));
     const who = el("div", "paper-who");
-    who.append(el("div", null, `${student.school ? "학교 " + student.school + "   " : ""}학번 ${student.student_id}   이름 ${student.name}`));
+    who.append(el("div", null, `학번 ${student.student_id}   이름 ${student.name}`));
     who.append(el("div", null, `마지막 수정 ${fmt(student.updated_at)}`));
     title.append(who);
     paper.append(title);
