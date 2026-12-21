@@ -252,7 +252,7 @@ math-field::part(virtual-keyboard-toggle) { display: none; }
 .list-head { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); flex-wrap: wrap; margin-bottom: 12px; }
 .list-head h2 { margin: 0; }
 .list-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.list-tools .field.inline span { margin-right: 6px; }
+.list-tools .field.inline span { margin-right: 6px; white-space: nowrap; }
 .table-wrap { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .data-table th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
@@ -293,6 +293,8 @@ math-field::part(virtual-keyboard-toggle) { display: none; }
 .topic-lead { text-align: center; color: var(--muted); }
 .topic-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: var(--gap); }
 .topic-filter button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 600; }
+.class-tabs { margin: 4px 0 12px; }
+.class-tabs button { min-height: 40px; padding: 0 14px; }
 .topic-filter button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: #22617f; }
 .topic-subject { margin: 22px 0 10px; }
 .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); align-items: start; }

@@ -697,20 +697,39 @@
     $("#tile-active").textContent = list.filter((s) => s.updated_at && now - new Date(s.updated_at).getTime() < 10 * 60000).length;
     $("#tile-done").textContent = list.filter((s) => Sheet.progress(s.content, s.image_count).complete).length;
 
-    const sel = $("#sel-class");
-    const cur = sel.value;
-    const classes = [...new Set(list.map(classKey))].sort();
-    sel.replaceChildren(new Option("전체", ""), ...classes.map((c) => new Option(classOf(c), c)));
-    sel.value = classes.includes(cur) ? cur : "";
+    paintClassTabs();
     paintRows();
   }
 
+  // 반 버튼: [전체 N명] [1학년 1반 N명] … 고른 반은 새로고침해도 유지
+  let curClass = "";
+  function paintClassTabs() {
+    const list = T.students;
+    const classes = [...new Set(list.map(classKey))].sort();
+    if (!classes.includes(curClass)) curClass = "";
+    const box = $("#class-tabs");
+    box.replaceChildren();
+    box.hidden = !list.length;
+    [["", "전체", list.length], ...classes.map((c) => [c, classOf(c), list.filter((s) => classKey(s) === c).length])].forEach(([c, label, n]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = `${label} ${n}명`;
+      b.setAttribute("aria-pressed", String(c === curClass));
+      b.addEventListener("click", () => {
+        curClass = c;
+        paintClassTabs();
+        paintRows();
+      });
+      box.append(b);
+    });
+  }
+
   function visibleStudents() {
-    const c = $("#sel-class").value;
+    const c = curClass;
     const q = $("#in-search").value.trim();
-    return T.students.filter(
-      (s) => (!c || classKey(s) === c) && (!q || s.student_id.includes(q) || s.name.includes(q) || Sheet.normalize(s.content).title.includes(q))
-    );
+    return T.students
+      .filter((s) => (!c || classKey(s) === c) && (!q || s.student_id.includes(q) || s.name.includes(q) || Sheet.normalize(s.content).title.includes(q)))
+      .sort((a, b) => a.student_id.localeCompare(b.student_id));
   }
 
   function paintRows() {
@@ -738,7 +757,6 @@
       tb.append(tr);
     }
   }
-  $("#sel-class").addEventListener("change", paintRows);
   $("#in-search").addEventListener("input", paintRows);
   $("#btn-t-refresh").addEventListener("click", () => loadTeacher(false));
   $("#btn-t-logout").addEventListener("click", async () => {
@@ -858,7 +876,7 @@
     btn.disabled = true;
     prog.hidden = false;
     try {
-      const c = $("#sel-class").value;
+      const c = curClass;
       const title = `공통수학주제탐구_${c ? classOf(c).replace(/\s/g, "") : "전체"}_${list.length}명`;
       await printPapers(list, title, (i, n) => (prog.textContent = `답안 모으는 중… ${i + 1} / ${n}`));
       toast("인쇄 창에서 대상을 'PDF로 저장'으로 고르세요. 학생마다 새 쪽에서 시작해요.");
